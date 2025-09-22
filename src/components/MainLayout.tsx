@@ -1,0 +1,292 @@
+import React, { useState, useEffect } from 'react';
+import { Outlet, useNavigate, useLocation } from 'react-router-dom';
+import {
+  AppBar,
+  Toolbar,
+  Typography,
+  IconButton,
+  Box,
+  BottomNavigation,
+  BottomNavigationAction,
+  useTheme,
+  useMediaQuery,
+  Drawer,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText,
+  Avatar,
+  Menu,
+  MenuItem,
+  Divider,
+} from '@mui/material';
+import {
+  Home as HomeIcon,
+  Agriculture as AgricultureIcon,
+  CameraAlt as CameraIcon,
+  Book as BookIcon,
+  ContactSupport as ContactIcon,
+  Menu as MenuIcon,
+  Brightness6 as ThemeIcon,
+  AccountCircle as AccountIcon,
+  Logout as LogoutIcon,
+  Settings as SettingsIcon,
+} from '@mui/icons-material';
+import { useTranslation } from 'react-i18next';
+import { authService } from '../services/AuthService';
+import { useTheme as useCustomTheme } from '../contexts/ThemeContext';
+
+const MainLayout: React.FC = () => {
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const theme = useTheme();
+  const { mode, toggleTheme } = useCustomTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [currentUser, setCurrentUser] = useState(authService.getCurrentUser());
+
+  // Navigation items
+  const navigationItems = [
+    { path: '/home', label: t('home'), icon: <HomeIcon /> },
+    { path: '/crop-advice', label: t('get_crop_advice'), icon: <AgricultureIcon /> },
+    { path: '/disease-detection', label: t('crop_disease_detection'), icon: <CameraIcon /> },
+    { path: '/knowledge', label: t('knowledge_faqs'), icon: <BookIcon /> },
+    { path: '/contact', label: t('contact_support'), icon: <ContactIcon /> },
+  ];
+
+  // Get current navigation index
+  const getCurrentNavIndex = () => {
+    const currentPath = location.pathname;
+    const index = navigationItems.findIndex(item => item.path === currentPath);
+    return index >= 0 ? index : 0;
+  };
+
+  const handleDrawerToggle = () => {
+    setMobileOpen(!mobileOpen);
+  };
+
+  const handleProfileMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleProfileMenuClose = () => {
+    setAnchorEl(null);
+  };
+
+  const handleLogout = async () => {
+    try {
+      await authService.signOut();
+      setCurrentUser(null);
+      navigate('/login');
+    } catch (error) {
+      console.error('Logout failed:', error);
+    }
+    handleProfileMenuClose();
+  };
+
+  const handleNavigation = (path: string) => {
+    navigate(path);
+    if (isMobile) {
+      setMobileOpen(false);
+    }
+  };
+
+  // Check authentication
+  useEffect(() => {
+    if (!authService.isAuthenticated()) {
+      navigate('/login');
+    }
+  }, [navigate]);
+
+  const drawer = (
+    <Box sx={{ width: 250 }}>
+      <Box sx={{ p: 2, textAlign: 'center', borderBottom: 1, borderColor: 'divider' }}>
+        <Typography variant="h6" color="primary" fontWeight="bold">
+          {t('app_name')}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          {t('app_tagline')}
+        </Typography>
+      </Box>
+      <List>
+        {navigationItems.map((item, index) => (
+          <ListItem key={index} disablePadding>
+            <ListItemButton
+              onClick={() => handleNavigation(item.path)}
+              selected={location.pathname === item.path}
+              sx={{
+                '&.Mui-selected': {
+                  backgroundColor: 'primary.main',
+                  color: 'white',
+                  '& .MuiListItemIcon-root': {
+                    color: 'white',
+                  },
+                },
+              }}
+            >
+              <ListItemIcon>{item.icon}</ListItemIcon>
+              <ListItemText primary={item.label} />
+            </ListItemButton>
+          </ListItem>
+        ))}
+      </List>
+    </Box>
+  );
+
+  return (
+    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      {/* App Bar */}
+      <AppBar position="fixed" sx={{ zIndex: theme.zIndex.drawer + 1 }}>
+        <Toolbar>
+          {isMobile && (
+            <IconButton
+              color="inherit"
+              aria-label="open drawer"
+              edge="start"
+              onClick={handleDrawerToggle}
+              sx={{ mr: 2 }}
+            >
+              <MenuIcon />
+            </IconButton>
+          )}
+          
+          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+            {t('app_name')}
+          </Typography>
+          
+          <IconButton color="inherit" onClick={toggleTheme} sx={{ mr: 1 }}>
+            {mode === 'dark' ? <ThemeIcon /> : <ThemeIcon />}
+          </IconButton>
+          
+          <IconButton
+            color="inherit"
+            onClick={handleProfileMenuOpen}
+            aria-controls={Boolean(anchorEl) ? 'profile-menu' : undefined}
+            aria-haspopup="true"
+          >
+            <Avatar sx={{ width: 32, height: 32, bgcolor: 'secondary.main' }}>
+              {currentUser?.displayName?.charAt(0) || 'U'}
+            </Avatar>
+          </IconButton>
+        </Toolbar>
+      </AppBar>
+
+      {/* Profile Menu */}
+      <Menu
+        id="profile-menu"
+        anchorEl={anchorEl}
+        open={Boolean(anchorEl)}
+        onClose={handleProfileMenuClose}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'right',
+        }}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'right',
+        }}
+      >
+        <MenuItem onClick={() => { handleNavigation('/profile'); handleProfileMenuClose(); }}>
+          <ListItemIcon>
+            <AccountIcon fontSize="small" />
+          </ListItemIcon>
+          {t('profile')}
+        </MenuItem>
+        <MenuItem onClick={() => { 
+          const languages = ['en', 'hi', 'ta'];
+          const currentIndex = languages.indexOf(i18n.language);
+          const nextLanguage = languages[(currentIndex + 1) % languages.length];
+          i18n.changeLanguage(nextLanguage);
+          handleProfileMenuClose();
+        }}>
+          <ListItemIcon>
+            <SettingsIcon fontSize="small" />
+          </ListItemIcon>
+          {t('language_selection')} ({i18n.language === 'en' ? 'EN' : i18n.language === 'hi' ? 'हिं' : 'த'})
+        </MenuItem>
+        <Divider />
+        <MenuItem onClick={handleLogout}>
+          <ListItemIcon>
+            <LogoutIcon fontSize="small" />
+          </ListItemIcon>
+          {t('logout')}
+        </MenuItem>
+      </Menu>
+
+      {/* Mobile Drawer */}
+      <Drawer
+        variant="temporary"
+        open={mobileOpen}
+        onClose={handleDrawerToggle}
+        ModalProps={{
+          keepMounted: true, // Better open performance on mobile.
+        }}
+        sx={{
+          display: { xs: 'block', md: 'none' },
+          '& .MuiDrawer-paper': { boxSizing: 'border-box', width: 250 },
+        }}
+      >
+        {drawer}
+      </Drawer>
+
+      {/* Desktop Sidebar */}
+      <Drawer
+        variant="permanent"
+        sx={{
+          display: { xs: 'none', md: 'block' },
+          '& .MuiDrawer-paper': { boxSizing: 'border-box', width: 250 },
+        }}
+        open
+      >
+        {drawer}
+      </Drawer>
+
+      {/* Main Content */}
+      <Box
+        component="main"
+        sx={{
+          flexGrow: 1,
+          p: 3,
+          width: { md: `calc(100% - 250px)` },
+          ml: { md: '250px' },
+          mt: '64px', // App bar height
+          pb: { xs: 7, md: 3 }, // Bottom navigation height on mobile
+        }}
+      >
+        <Outlet />
+      </Box>
+
+      {/* Bottom Navigation for Mobile */}
+      {isMobile && (
+        <BottomNavigation
+          value={getCurrentNavIndex()}
+          onChange={(event: React.SyntheticEvent, newValue: number) => {
+            handleNavigation(navigationItems[newValue].path);
+          }}
+          showLabels
+          sx={{
+            position: 'fixed',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            zIndex: theme.zIndex.appBar,
+          }}
+        >
+          {navigationItems.map((item, index) => (
+            <BottomNavigationAction
+              key={index}
+              label={item.label}
+              icon={item.icon}
+            />
+          ))}
+        </BottomNavigation>
+      )}
+    </Box>
+  );
+};
+
+export default MainLayout;
