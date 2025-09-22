@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   Container,
-  Paper,
   Box,
   Typography,
   Grid,
@@ -18,7 +17,6 @@ import {
   Divider,
 } from '@mui/material';
 import {
-  Analytics as AnalyticsIcon,
   TrendingUp as TrendingUpIcon,
   Assessment as AssessmentIcon,
   ShowChart as ShowChartIcon,
