@@ -133,7 +133,7 @@ const DiseaseDetectionPage: React.FC = () => {
 
       <Grid container spacing={3}>
         {/* Upload Section */}
-        <Grid size={{ xs: 12, md: 6 }}>
+        <Grid item xs={12} md={6}>
           <Paper elevation={2} sx={{ p: 3 }}>
             <Typography variant="h6" component="h2" gutterBottom fontWeight="bold">
               {t('upload_image')}
@@ -228,7 +228,7 @@ const DiseaseDetectionPage: React.FC = () => {
         </Grid>
 
         {/* Results Section */}
-        <Grid size={{ xs: 12, md: 6 }}>
+        <Grid item xs={12} md={6}>
           {detectionResult ? (
             <Paper elevation={2} sx={{ p: 3 }}>
               <Typography variant="h6" component="h2" gutterBottom fontWeight="bold">
@@ -270,7 +270,7 @@ const DiseaseDetectionPage: React.FC = () => {
               </Card>
 
               <Grid container spacing={2}>
-                <Grid size={{ xs: 12, md: 6 }}>
+                <Grid item xs={12} md={6}>
                   <Card variant="outlined">
                     <CardContent>
                       <Typography variant="h6" component="h4" gutterBottom fontWeight="bold" color="error">
@@ -293,7 +293,7 @@ const DiseaseDetectionPage: React.FC = () => {
                   </Card>
                 </Grid>
                 
-                <Grid size={{ xs: 12, md: 6 }}>
+                <Grid item xs={12} md={6}>
                   <Card variant="outlined">
                     <CardContent>
                       <Typography variant="h6" component="h4" gutterBottom fontWeight="bold" color="success">

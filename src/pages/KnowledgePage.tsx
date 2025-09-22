@@ -193,7 +193,7 @@ const KnowledgePage: React.FC = () => {
 
       <Grid container spacing={3}>
         {/* Guidelines Section */}
-        <Grid size={{ xs: 12, md: 4 }}>
+        <Grid item xs={12} md={4}>
           <Typography variant="h5" component="h2" gutterBottom fontWeight="bold">
             {t('guidelines')}
           </Typography>
@@ -237,7 +237,7 @@ const KnowledgePage: React.FC = () => {
         </Grid>
 
         {/* FAQs Section */}
-        <Grid size={{ xs: 12, md: 8 }}>
+        <Grid item xs={12} md={8}>
           <Typography variant="h5" component="h2" gutterBottom fontWeight="bold">
             {t('faqs')}
           </Typography>

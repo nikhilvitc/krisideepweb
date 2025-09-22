@@ -194,7 +194,7 @@ const LoginPage: React.FC = () => {
                 inputProps={{ maxLength: 6 }}
               />
               <Grid container spacing={2}>
-                <Grid size={6}>
+                <Grid item xs={6}>
                   <Button
                     fullWidth
                     variant="outlined"
@@ -204,7 +204,7 @@ const LoginPage: React.FC = () => {
                     {t('resend_otp')}
                   </Button>
                 </Grid>
-                <Grid size={6}>
+                <Grid item xs={6}>
                   <Button
                     fullWidth
                     variant="contained"

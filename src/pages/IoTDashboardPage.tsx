@@ -82,7 +82,7 @@ const IoTDashboardPage: React.FC = () => {
 
       {/* Status Overview */}
       <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+        <Grid item xs={12} sm={6} md={3}>
           <Card>
             <CardContent>
               <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
@@ -94,7 +94,7 @@ const IoTDashboardPage: React.FC = () => {
             </CardContent>
           </Card>
         </Grid>
-        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+        <Grid item xs={12} sm={6} md={3}>
           <Card>
             <CardContent>
               <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
@@ -106,7 +106,7 @@ const IoTDashboardPage: React.FC = () => {
             </CardContent>
           </Card>
         </Grid>
-        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+        <Grid item xs={12} sm={6} md={3}>
           <Card>
             <CardContent>
               <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
@@ -118,7 +118,7 @@ const IoTDashboardPage: React.FC = () => {
             </CardContent>
           </Card>
         </Grid>
-        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+        <Grid item xs={12} sm={6} md={3}>
           <Card>
             <CardContent>
               <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
@@ -135,7 +135,7 @@ const IoTDashboardPage: React.FC = () => {
       {/* Sensor Data Grid */}
       <Grid container spacing={3} sx={{ mb: 4 }}>
         {Object.entries(sensorData).map(([key, data]) => (
-          <Grid size={{ xs: 12, sm: 6, md: 4 }} key={key}>
+          <Grid item xs={12} sm={6} md={4} key={key}>
             <Card>
               <CardContent>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
@@ -161,7 +161,7 @@ const IoTDashboardPage: React.FC = () => {
 
       {/* Alerts Section */}
       <Grid container spacing={3}>
-        <Grid size={{ xs: 12, md: 8 }}>
+        <Grid item xs={12} md={8}>
           <Card>
             <CardContent>
               <Typography variant="h6" gutterBottom fontWeight="bold">
@@ -185,7 +185,7 @@ const IoTDashboardPage: React.FC = () => {
             </CardContent>
           </Card>
         </Grid>
-        <Grid size={{ xs: 12, md: 4 }}>
+        <Grid item xs={12} md={4}>
           <Card>
             <CardContent>
               <Typography variant="h6" gutterBottom fontWeight="bold">

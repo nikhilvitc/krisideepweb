@@ -121,7 +121,7 @@ const ContactPage: React.FC = () => {
 
       <Grid container spacing={3}>
         {/* Contact Information */}
-        <Grid size={{ xs: 12, md: 6 }}>
+        <Grid item xs={12} md={6}>
           <Typography variant="h5" component="h2" gutterBottom fontWeight="bold">
             {t('spoc')}
           </Typography>
@@ -162,7 +162,7 @@ const ContactPage: React.FC = () => {
         </Grid>
 
         {/* Regional Experts */}
-        <Grid size={{ xs: 12, md: 6 }}>
+        <Grid item xs={12} md={6}>
           <Typography variant="h5" component="h2" gutterBottom fontWeight="bold">
             Regional Experts
           </Typography>
@@ -239,7 +239,7 @@ const ContactPage: React.FC = () => {
           </Typography>
         </Box>
         <Grid container spacing={2}>
-          <Grid size={{ xs: 12, sm: 6 }}>
+          <Grid item xs={12} sm={6}>
             <Typography variant="body1" fontWeight="bold">
               Monday - Friday:
             </Typography>
@@ -247,7 +247,7 @@ const ContactPage: React.FC = () => {
               9:00 AM - 6:00 PM
             </Typography>
           </Grid>
-          <Grid size={{ xs: 12, sm: 6 }}>
+          <Grid item xs={12} sm={6}>
             <Typography variant="body1" fontWeight="bold">
               Saturday:
             </Typography>

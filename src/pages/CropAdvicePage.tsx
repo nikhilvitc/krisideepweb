@@ -100,7 +100,7 @@ const CropAdvicePage: React.FC = () => {
 
       <Grid container spacing={3}>
         {/* Form Section */}
-        <Grid size={{ xs: 12, md: 6 }}>
+        <Grid item xs={12} md={6}>
           <Paper elevation={2} sx={{ p: 3 }}>
             <Typography variant="h6" component="h2" gutterBottom fontWeight="bold">
               {t('crop_advice_form')}
@@ -172,7 +172,7 @@ const CropAdvicePage: React.FC = () => {
         </Grid>
 
         {/* Results Section */}
-        <Grid size={{ xs: 12, md: 6 }}>
+        <Grid item xs={12} md={6}>
           {recommendation ? (
             <Paper elevation={2} sx={{ p: 3 }}>
               <Typography variant="h6" component="h2" gutterBottom fontWeight="bold">
@@ -214,7 +214,7 @@ const CropAdvicePage: React.FC = () => {
                     </Typography>
 
                     <Grid container spacing={2} sx={{ mb: 2 }}>
-                      <Grid size={4}>
+                      <Grid item xs={4}>
                         <Box sx={{ textAlign: 'center' }}>
                           <Typography variant="h6" color="primary" fontWeight="bold">
                             {Math.round(crop.expectedYield)}
@@ -224,7 +224,7 @@ const CropAdvicePage: React.FC = () => {
                           </Typography>
                         </Box>
                       </Grid>
-                      <Grid size={4}>
+                      <Grid item xs={4}>
                         <Box sx={{ textAlign: 'center' }}>
                           <Typography variant="h6" color="success.main" fontWeight="bold">
                             {crop.profitMargin.toFixed(1)}%
@@ -234,7 +234,7 @@ const CropAdvicePage: React.FC = () => {
                           </Typography>
                         </Box>
                       </Grid>
-                      <Grid size={4}>
+                      <Grid item xs={4}>
                         <Box sx={{ textAlign: 'center' }}>
                           <Typography variant="h6" color="info.main" fontWeight="bold">
                             {crop.sustainabilityScore.toFixed(1)}

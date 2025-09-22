@@ -140,7 +140,7 @@ const ProfilePage: React.FC = () => {
 
       <Grid container spacing={3}>
         {/* Profile Header */}
-        <Grid xs={12} md={4}>
+        <Grid item xs={12} md={4}>
           <Card elevation={3} sx={{ textAlign: 'center', p: 3 }}>
             <Avatar
               sx={{
@@ -190,14 +190,14 @@ const ProfilePage: React.FC = () => {
         </Grid>
 
         {/* Profile Stats */}
-        <Grid xs={12} md={8}>
+        <Grid item xs={12} md={8}>
           <Card elevation={3} sx={{ p: 3 }}>
             <Typography variant="h6" component="h3" gutterBottom fontWeight="bold">
               {t('farming_statistics')}
             </Typography>
             <Grid container spacing={2}>
               {profileStats.map((stat, index) => (
-                <Grid xs={6} sm={3} key={index}>
+                <Grid item xs={6} sm={3} key={index}>
                   <Paper
                     elevation={1}
                     sx={{
@@ -225,7 +225,7 @@ const ProfilePage: React.FC = () => {
         </Grid>
 
         {/* Profile Information */}
-        <Grid xs={12} md={6}>
+        <Grid item xs={12} md={6}>
           <Card elevation={3}>
             <CardContent>
               <Typography variant="h6" component="h3" gutterBottom fontWeight="bold">
@@ -327,7 +327,7 @@ const ProfilePage: React.FC = () => {
         </Grid>
 
         {/* Settings */}
-        <Grid xs={12} md={6}>
+        <Grid item xs={12} md={6}>
           <Card elevation={3}>
             <CardContent>
               <Typography variant="h6" component="h3" gutterBottom fontWeight="bold">
@@ -370,14 +370,14 @@ const ProfilePage: React.FC = () => {
         </Grid>
 
         {/* Action Buttons */}
-        <Grid xs={12}>
+        <Grid item xs={12}>
           <Card elevation={3}>
             <CardContent>
               <Typography variant="h6" component="h3" gutterBottom fontWeight="bold">
                 {t('account_actions')}
               </Typography>
               <Grid container spacing={2}>
-                <Grid xs={12} sm={6} md={3}>
+                <Grid item xs={12} sm={6} md={3}>
                   <Button
                     fullWidth
                     variant="outlined"
@@ -387,7 +387,7 @@ const ProfilePage: React.FC = () => {
                     {t('help_support')}
                   </Button>
                 </Grid>
-                <Grid xs={12} sm={6} md={3}>
+                <Grid item xs={12} sm={6} md={3}>
                   <Button
                     fullWidth
                     variant="outlined"
@@ -397,7 +397,7 @@ const ProfilePage: React.FC = () => {
                     {t('privacy_security')}
                   </Button>
                 </Grid>
-                <Grid xs={12} sm={6} md={3}>
+                <Grid item xs={12} sm={6} md={3}>
                   <Button
                     fullWidth
                     variant="outlined"
@@ -407,7 +407,7 @@ const ProfilePage: React.FC = () => {
                     {t('notification_settings')}
                   </Button>
                 </Grid>
-                <Grid xs={12} sm={6} md={3}>
+                <Grid item xs={12} sm={6} md={3}>
                   <Button
                     fullWidth
                     variant="contained"

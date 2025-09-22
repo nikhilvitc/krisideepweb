@@ -179,7 +179,7 @@ const FinancialAdvisoryPage: React.FC = () => {
       {/* Financial Overview */}
       <Grid container spacing={3} sx={{ mb: 4 }}>
         {Object.entries(financialOverview).map(([key, data]) => (
-          <Grid size={{ xs: 12, sm: 6, md: 3 }} key={key}>
+          <Grid item xs={12} sm={6} md={3} key={key}>
             <Card>
               <CardContent>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
@@ -213,7 +213,7 @@ const FinancialAdvisoryPage: React.FC = () => {
       {/* Tab Content */}
       {tabValue === 0 && (
         <Grid container spacing={3}>
-          <Grid size={{ xs: 12, md: 6 }}>
+          <Grid item xs={12} md={6}>
             <Card>
               <CardContent>
                 <Typography variant="h6" gutterBottom fontWeight="bold">
@@ -234,7 +234,7 @@ const FinancialAdvisoryPage: React.FC = () => {
               </CardContent>
             </Card>
           </Grid>
-          <Grid size={{ xs: 12, md: 6 }}>
+          <Grid item xs={12} md={6}>
             <Card>
               <CardContent>
                 <Typography variant="h6" gutterBottom fontWeight="bold">
@@ -332,7 +332,7 @@ const FinancialAdvisoryPage: React.FC = () => {
       {tabValue === 2 && (
         <Grid container spacing={3}>
           {financialGoals.map((goal) => (
-            <Grid size={{ xs: 12, md: 4 }} key={goal.id}>
+            <Grid item xs={12} md={4} key={goal.id}>
               <Card>
                 <CardContent>
                   <Typography variant="h6" fontWeight="bold" gutterBottom>

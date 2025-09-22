@@ -162,7 +162,7 @@ const FarmerCommunityPage: React.FC = () => {
 
       {/* Community Stats */}
       <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+        <Grid item xs={12} sm={6} md={3}>
           <Card>
             <CardContent>
               <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
@@ -178,7 +178,7 @@ const FarmerCommunityPage: React.FC = () => {
             </CardContent>
           </Card>
         </Grid>
-        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+        <Grid item xs={12} sm={6} md={3}>
           <Card>
             <CardContent>
               <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
@@ -194,7 +194,7 @@ const FarmerCommunityPage: React.FC = () => {
             </CardContent>
           </Card>
         </Grid>
-        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+        <Grid item xs={12} sm={6} md={3}>
           <Card>
             <CardContent>
               <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
@@ -210,7 +210,7 @@ const FarmerCommunityPage: React.FC = () => {
             </CardContent>
           </Card>
         </Grid>
-        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+        <Grid item xs={12} sm={6} md={3}>
           <Card>
             <CardContent>
               <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
@@ -307,7 +307,7 @@ const FarmerCommunityPage: React.FC = () => {
       {tabValue === 1 && (
         <Grid container spacing={3}>
           {expertAdvice.map((expert) => (
-            <Grid size={{ xs: 12, md: 4 }} key={expert.id}>
+            <Grid item xs={12} md={4} key={expert.id}>
               <Card>
                 <CardContent>
                   <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
@@ -350,7 +350,7 @@ const FarmerCommunityPage: React.FC = () => {
       {tabValue === 2 && (
         <Grid container spacing={3}>
           {learningGroups.map((group) => (
-            <Grid size={{ xs: 12, md: 4 }} key={group.id}>
+            <Grid item xs={12} md={4} key={group.id}>
               <Card>
                 <CardContent>
                   <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>

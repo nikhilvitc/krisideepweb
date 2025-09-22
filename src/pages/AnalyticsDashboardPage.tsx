@@ -92,7 +92,7 @@ const AnalyticsDashboardPage: React.FC = () => {
       {/* Key Metrics */}
       <Grid container spacing={3} sx={{ mb: 4 }}>
         {Object.entries(analyticsData).map(([key, data]) => (
-          <Grid size={{ xs: 12, sm: 6, md: 3 }} key={key}>
+          <Grid item xs={12} sm={6} md={3} key={key}>
             <Card>
               <CardContent>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
@@ -116,7 +116,7 @@ const AnalyticsDashboardPage: React.FC = () => {
 
       <Grid container spacing={3}>
         {/* Yield Predictions */}
-        <Grid size={{ xs: 12, md: 6 }}>
+        <Grid item xs={12} md={6}>
           <Card>
             <CardContent>
               <Typography variant="h6" gutterBottom fontWeight="bold">
@@ -159,7 +159,7 @@ const AnalyticsDashboardPage: React.FC = () => {
         </Grid>
 
         {/* AI Recommendations */}
-        <Grid size={{ xs: 12, md: 6 }}>
+        <Grid item xs={12} md={6}>
           <Card>
             <CardContent>
               <Typography variant="h6" gutterBottom fontWeight="bold">
@@ -210,7 +210,7 @@ const AnalyticsDashboardPage: React.FC = () => {
             Performance Overview
           </Typography>
           <Grid container spacing={3}>
-            <Grid size={{ xs: 12, sm: 4 }}>
+            <Grid item xs={12} sm={4}>
               <Box sx={{ textAlign: 'center' }}>
                 <Typography variant="h4" color="success.main" fontWeight="bold">
                   96.5%
@@ -220,7 +220,7 @@ const AnalyticsDashboardPage: React.FC = () => {
                 </Typography>
               </Box>
             </Grid>
-            <Grid size={{ xs: 12, sm: 4 }}>
+            <Grid item xs={12} sm={4}>
               <Box sx={{ textAlign: 'center' }}>
                 <Typography variant="h4" color="primary.main" fontWeight="bold">
                   1,247
@@ -230,7 +230,7 @@ const AnalyticsDashboardPage: React.FC = () => {
                 </Typography>
               </Box>
             </Grid>
-            <Grid size={{ xs: 12, sm: 4 }}>
+            <Grid item xs={12} sm={4}>
               <Box sx={{ textAlign: 'center' }}>
                 <Typography variant="h4" color="info.main" fontWeight="bold">
                   24/7

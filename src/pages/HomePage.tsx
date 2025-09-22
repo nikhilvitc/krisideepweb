@@ -192,7 +192,7 @@ const HomePage: React.FC = () => {
       {/* Feature Cards Grid */}
       <Grid container spacing={3} sx={{ mb: 4 }}>
         {features.map((feature, index) => (
-          <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={index}>
+          <Grid item xs={12} sm={6} md={4} lg={3} key={index}>
             <FeatureCard
               icon={feature.icon}
               title={feature.title}
@@ -219,7 +219,7 @@ const HomePage: React.FC = () => {
           {t('key_metrics')}
         </Typography>
         <Grid container spacing={3} sx={{ mt: 2 }}>
-          <Grid size={{ xs: 12, sm: 6, md: 2 }}>
+          <Grid item xs={12} sm={6} md={2}>
             <Box sx={{ textAlign: 'center' }}>
               <Typography variant="h3" component="div" fontWeight="bold">
                 {stats.farmersHelped}
@@ -229,7 +229,7 @@ const HomePage: React.FC = () => {
               </Typography>
             </Box>
           </Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 2 }}>
+          <Grid item xs={12} sm={6} md={2}>
             <Box sx={{ textAlign: 'center' }}>
               <Typography variant="h3" component="div" fontWeight="bold">
                 {stats.accuracyRate}
@@ -239,7 +239,7 @@ const HomePage: React.FC = () => {
               </Typography>
             </Box>
           </Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 2 }}>
+          <Grid item xs={12} sm={6} md={2}>
             <Box sx={{ textAlign: 'center' }}>
               <Typography variant="h3" component="div" fontWeight="bold">
                 {stats.cropsAnalyzed}
@@ -249,7 +249,7 @@ const HomePage: React.FC = () => {
               </Typography>
             </Box>
           </Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 2 }}>
+          <Grid item xs={12} sm={6} md={2}>
             <Box sx={{ textAlign: 'center' }}>
               <Typography variant="h3" component="div" fontWeight="bold">
                 {stats.diseasesDetected}
@@ -259,7 +259,7 @@ const HomePage: React.FC = () => {
               </Typography>
             </Box>
           </Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 2 }}>
+          <Grid item xs={12} sm={6} md={2}>
             <Box sx={{ textAlign: 'center' }}>
               <Typography variant="h3" component="div" fontWeight="bold">
                 {stats.recommendationsGiven}
@@ -269,7 +269,7 @@ const HomePage: React.FC = () => {
               </Typography>
             </Box>
           </Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 2 }}>
+          <Grid item xs={12} sm={6} md={2}>
             <Box sx={{ textAlign: 'center' }}>
               <Typography variant="h3" component="div" fontWeight="bold">
                 {stats.supportAvailable}
@@ -288,7 +288,7 @@ const HomePage: React.FC = () => {
           {t('quick_actions')}
         </Typography>
         <Grid container spacing={2}>
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+          <Grid item xs={12} sm={6} md={3}>
             <Button
               fullWidth
               variant="contained"
@@ -299,7 +299,7 @@ const HomePage: React.FC = () => {
               {t('get_crop_advice')}
             </Button>
           </Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+          <Grid item xs={12} sm={6} md={3}>
             <Button
               fullWidth
               variant="outlined"
@@ -310,7 +310,7 @@ const HomePage: React.FC = () => {
               {t('crop_disease_detection')}
             </Button>
           </Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+          <Grid item xs={12} sm={6} md={3}>
             <Button
               fullWidth
               variant="outlined"
@@ -321,7 +321,7 @@ const HomePage: React.FC = () => {
               {t('knowledge_faqs')}
             </Button>
           </Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+          <Grid item xs={12} sm={6} md={3}>
             <Button
               fullWidth
               variant="outlined"
