@@ -115,11 +115,11 @@ const MainLayout: React.FC = () => {
             alt="Krisi Deep Logo"
           />
           <Typography variant="h6" color="primary" fontWeight="bold">
-            Krisi Deep
+            कृषि दीप
           </Typography>
         </Box>
         <Typography variant="body2" color="text.secondary">
-          Smart Agriculture Platform
+          Agriculture Platform
         </Typography>
       </Box>
       <List>
@@ -171,7 +171,7 @@ const MainLayout: React.FC = () => {
               alt="Krisi Deep Logo"
             />
             <Typography variant="h6" component="div" fontWeight="bold">
-              Krisi Deep
+              कृषि दीप
             </Typography>
           </Box>
           
