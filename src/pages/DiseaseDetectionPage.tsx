@@ -126,7 +126,7 @@ const DiseaseDetectionPage: React.FC = () => {
           {t('crop_disease_detection')}
         </Typography>
         <Typography variant="body1" color="text.secondary">
-          Upload an image of your crop to detect diseases and get treatment recommendations.
+          {t('upload_image_description')}
         </Typography>
       </Box>
 
@@ -157,10 +157,10 @@ const DiseaseDetectionPage: React.FC = () => {
                 >
                   <UploadIcon sx={{ fontSize: 60, color: 'primary.main', mb: 2 }} />
                   <Typography variant="h6" gutterBottom>
-                    Click to upload image
+                    {t('click_to_upload')}
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
-                    or drag and drop your crop image here
+                    {t('drag_drop_image')}
                   </Typography>
                   <input
                     ref={fileInputRef}
