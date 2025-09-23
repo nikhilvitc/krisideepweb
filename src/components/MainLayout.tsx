@@ -49,6 +49,9 @@ const MainLayout: React.FC = () => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [currentUser, setCurrentUser] = useState(authService.getCurrentUser());
 
+  // Add logo import
+  const logoUrl = '/krisi_deep_logo.png';
+
   // Navigation items
   const navigationItems = [
     { path: '/home', label: t('home'), icon: <HomeIcon /> },
@@ -105,11 +108,18 @@ const MainLayout: React.FC = () => {
   const drawer = (
     <Box sx={{ width: 250 }}>
       <Box sx={{ p: 2, textAlign: 'center', borderBottom: 1, borderColor: 'divider' }}>
-        <Typography variant="h6" color="primary" fontWeight="bold">
-          {t('app_name')}
-        </Typography>
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 1 }}>
+          <Avatar
+            src={logoUrl}
+            sx={{ width: 40, height: 40, mr: 1 }}
+            alt="Krisi Deep Logo"
+          />
+          <Typography variant="h6" color="primary" fontWeight="bold">
+            Krisi Deep
+          </Typography>
+        </Box>
         <Typography variant="body2" color="text.secondary">
-          {t('app_tagline')}
+          Smart Agriculture Platform
         </Typography>
       </Box>
       <List>
@@ -154,9 +164,16 @@ const MainLayout: React.FC = () => {
             </IconButton>
           )}
           
-          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-            {t('app_name')}
-          </Typography>
+          <Box sx={{ display: 'flex', alignItems: 'center', flexGrow: 1 }}>
+            <Avatar
+              src={logoUrl}
+              sx={{ width: 32, height: 32, mr: 1 }}
+              alt="Krisi Deep Logo"
+            />
+            <Typography variant="h6" component="div" fontWeight="bold">
+              Krisi Deep
+            </Typography>
+          </Box>
           
           <IconButton color="inherit" onClick={toggleTheme} sx={{ mr: 1 }}>
             {mode === 'dark' ? <ThemeIcon /> : <ThemeIcon />}

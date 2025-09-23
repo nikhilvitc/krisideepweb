@@ -177,14 +177,21 @@ const HomePage: React.FC = () => {
   return (
     <Container maxWidth="lg">
       {/* Welcome Section */}
-      <Box sx={{ mb: 4 }}>
-        <Typography variant="h4" component="h1" gutterBottom fontWeight="bold" color="primary">
+      <Box sx={{ 
+        mb: 6, 
+        textAlign: 'center',
+        background: 'linear-gradient(135deg, rgba(46, 125, 50, 0.05) 0%, rgba(76, 175, 80, 0.05) 100%)',
+        borderRadius: 3,
+        p: 4,
+        border: '1px solid rgba(46, 125, 50, 0.1)'
+      }}>
+        <Typography variant="h3" component="h1" gutterBottom fontWeight="bold" color="primary">
           {t('welcome')}
         </Typography>
-        <Typography variant="h6" color="text.secondary" sx={{ mb: 3 }}>
+        <Typography variant="h5" color="text.secondary" sx={{ mb: 3, fontWeight: 500 }}>
           {t('smart_agriculture')}
         </Typography>
-        <Typography variant="body1" color="text.secondary">
+        <Typography variant="h6" color="text.secondary" sx={{ maxWidth: '600px', mx: 'auto', lineHeight: 1.6 }}>
           {t('advanced_farming_solutions')}
         </Typography>
       </Box>
@@ -207,12 +214,25 @@ const HomePage: React.FC = () => {
 
       {/* Quick Stats */}
       <Paper
-        elevation={2}
+        elevation={0}
         sx={{
-          p: 3,
-          mb: 4,
+          p: 4,
+          mb: 6,
           background: 'linear-gradient(135deg, #2e7d32 0%, #4caf50 100%)',
           color: 'white',
+          borderRadius: 4,
+          position: 'relative',
+          overflow: 'hidden',
+          '&::before': {
+            content: '""',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            background: 'linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 100%)',
+            pointerEvents: 'none',
+          }
         }}
       >
         <Typography variant="h5" component="h2" gutterBottom textAlign="center" fontWeight="bold">
@@ -283,8 +303,13 @@ const HomePage: React.FC = () => {
       </Paper>
 
       {/* Quick Actions */}
-      <Paper elevation={2} sx={{ p: 3 }}>
-        <Typography variant="h5" component="h2" gutterBottom fontWeight="bold">
+      <Paper elevation={0} sx={{ 
+        p: 4, 
+        borderRadius: 4,
+        border: '1px solid rgba(46, 125, 50, 0.1)',
+        background: 'linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(248,250,252,0.8) 100%)'
+      }}>
+        <Typography variant="h5" component="h2" gutterBottom fontWeight="bold" color="primary" textAlign="center">
           {t('quick_actions')}
         </Typography>
         <Grid container spacing={2}>

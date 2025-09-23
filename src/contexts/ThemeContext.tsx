@@ -41,68 +41,172 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     palette: {
       mode,
       primary: {
-        main: mode === 'light' ? '#4CAF50' : '#66BB6A',
-        light: mode === 'light' ? '#81C784' : '#81C784',
-        dark: mode === 'light' ? '#388E3C' : '#4CAF50',
+        main: mode === 'light' ? '#2E7D32' : '#4CAF50',
+        light: mode === 'light' ? '#4CAF50' : '#66BB6A',
+        dark: mode === 'light' ? '#1B5E20' : '#2E7D32',
+        contrastText: '#ffffff',
       },
       secondary: {
-        main: mode === 'light' ? '#FFC107' : '#FFD54F',
-        light: mode === 'light' ? '#FFD54F' : '#FFECB3',
-        dark: mode === 'light' ? '#F57C00' : '#FF8F00',
+        main: mode === 'light' ? '#FF8F00' : '#FFB74D',
+        light: mode === 'light' ? '#FFB74D' : '#FFCC80',
+        dark: mode === 'light' ? '#E65100' : '#FF8F00',
+        contrastText: '#ffffff',
+      },
+      success: {
+        main: mode === 'light' ? '#4CAF50' : '#66BB6A',
+        light: mode === 'light' ? '#81C784' : '#A5D6A7',
+        dark: mode === 'light' ? '#388E3C' : '#4CAF50',
+      },
+      warning: {
+        main: mode === 'light' ? '#FF9800' : '#FFB74D',
+        light: mode === 'light' ? '#FFB74D' : '#FFCC80',
+        dark: mode === 'light' ? '#F57C00' : '#FF9800',
+      },
+      error: {
+        main: mode === 'light' ? '#F44336' : '#EF5350',
+        light: mode === 'light' ? '#EF5350' : '#FFCDD2',
+        dark: mode === 'light' ? '#D32F2F' : '#F44336',
+      },
+      info: {
+        main: mode === 'light' ? '#2196F3' : '#42A5F5',
+        light: mode === 'light' ? '#42A5F5' : '#90CAF9',
+        dark: mode === 'light' ? '#1976D2' : '#2196F3',
       },
       background: {
-        default: mode === 'light' ? '#f0f2f5' : '#121212',
-        paper: mode === 'light' ? '#ffffff' : '#1e1e1e',
+        default: mode === 'light' ? '#f8fafc' : '#0a0a0a',
+        paper: mode === 'light' ? '#ffffff' : '#1a1a1a',
       },
       text: {
-        primary: mode === 'light' ? '#212121' : '#ffffff',
-        secondary: mode === 'light' ? '#757575' : '#b0b0b0',
+        primary: mode === 'light' ? '#1a202c' : '#f7fafc',
+        secondary: mode === 'light' ? '#4a5568' : '#a0aec0',
       },
-      divider: mode === 'light' ? '#e0e0e0' : '#424242',
+      divider: mode === 'light' ? '#e2e8f0' : '#2d3748',
     },
     typography: {
-      fontFamily: 'Roboto, sans-serif',
+      fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
+      h1: {
+        fontWeight: 700,
+        fontSize: '2.5rem',
+        lineHeight: 1.2,
+      },
+      h2: {
+        fontWeight: 600,
+        fontSize: '2rem',
+        lineHeight: 1.3,
+      },
+      h3: {
+        fontWeight: 600,
+        fontSize: '1.75rem',
+        lineHeight: 1.3,
+      },
       h4: {
         fontWeight: 600,
+        fontSize: '1.5rem',
+        lineHeight: 1.4,
       },
       h5: {
         fontWeight: 600,
+        fontSize: '1.25rem',
+        lineHeight: 1.4,
       },
       h6: {
         fontWeight: 600,
+        fontSize: '1.125rem',
+        lineHeight: 1.4,
+      },
+      body1: {
+        fontSize: '1rem',
+        lineHeight: 1.6,
+      },
+      body2: {
+        fontSize: '0.875rem',
+        lineHeight: 1.5,
+      },
+      button: {
+        fontWeight: 500,
+        textTransform: 'none',
       },
     },
     components: {
       MuiButton: {
         styleOverrides: {
           root: {
-            borderRadius: 8,
+            borderRadius: 12,
             textTransform: 'none',
             fontWeight: 500,
+            padding: '10px 24px',
+            boxShadow: 'none',
+            '&:hover': {
+              boxShadow: mode === 'light' 
+                ? '0 4px 12px rgba(0,0,0,0.15)' 
+                : '0 4px 12px rgba(255,255,255,0.1)',
+              transform: 'translateY(-1px)',
+            },
+            transition: 'all 0.2s ease-in-out',
+          },
+          contained: {
+            background: mode === 'light' 
+              ? 'linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%)'
+              : 'linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%)',
+            '&:hover': {
+              background: mode === 'light' 
+                ? 'linear-gradient(135deg, #1B5E20 0%, #2E7D32 100%)'
+                : 'linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%)',
+            },
           },
         },
       },
       MuiAppBar: {
         styleOverrides: {
-          colorPrimary: {
-            backgroundColor: mode === 'light' ? '#4CAF50' : '#1e1e1e',
+          root: {
+            backgroundColor: mode === 'light' ? '#ffffff' : '#1a1a1a',
+            color: mode === 'light' ? '#1a202c' : '#f7fafc',
+            boxShadow: mode === 'light' 
+              ? '0 1px 3px rgba(0,0,0,0.1)' 
+              : '0 1px 3px rgba(255,255,255,0.1)',
           },
         },
       },
       MuiCard: {
         styleOverrides: {
           root: {
-            borderRadius: 12,
+            borderRadius: 16,
             boxShadow: mode === 'light' 
-              ? '0 2px 8px rgba(0,0,0,0.1)' 
-              : '0 2px 8px rgba(255,255,255,0.1)',
+              ? '0 4px 20px rgba(0,0,0,0.08)' 
+              : '0 4px 20px rgba(255,255,255,0.05)',
+            border: mode === 'light' 
+              ? '1px solid rgba(0,0,0,0.05)' 
+              : '1px solid rgba(255,255,255,0.05)',
+            transition: 'all 0.3s ease-in-out',
+            '&:hover': {
+              boxShadow: mode === 'light' 
+                ? '0 8px 30px rgba(0,0,0,0.12)' 
+                : '0 8px 30px rgba(255,255,255,0.08)',
+              transform: 'translateY(-2px)',
+            },
           },
         },
       },
       MuiPaper: {
         styleOverrides: {
           root: {
-            borderRadius: 12,
+            borderRadius: 16,
+            backgroundImage: 'none',
+          },
+        },
+      },
+      MuiChip: {
+        styleOverrides: {
+          root: {
+            borderRadius: 20,
+            fontWeight: 500,
+          },
+        },
+      },
+      MuiAvatar: {
+        styleOverrides: {
+          root: {
+            fontWeight: 600,
           },
         },
       },
