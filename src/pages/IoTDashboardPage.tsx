@@ -1,27 +1,23 @@
 import React, { useState } from 'react';
 import {
   Container,
-  Paper,
   Box,
   Typography,
   Grid,
   Card,
   CardContent,
-  Chip,
   Button,
   LinearProgress,
   List,
   ListItem,
   ListItemText,
   ListItemIcon,
-  Alert,
   IconButton,
 } from '@mui/material';
 import {
   Sensors as SensorsIcon,
   TrendingUp as TrendingUpIcon,
   Water as WaterIcon,
-  Thermostat as ThermostatIcon,
   Nature as EcoIcon,
   Refresh as RefreshIcon,
   Warning as WarningIcon,

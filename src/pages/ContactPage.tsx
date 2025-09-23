@@ -10,14 +10,11 @@ import {
   Button,
   List,
   ListItem,
-  ListItemIcon,
   ListItemText,
-  Divider,
 } from '@mui/material';
 import {
   Phone as PhoneIcon,
   Email as EmailIcon,
-  LocationOn as LocationIcon,
   Support as SupportIcon,
   WhatsApp as WhatsAppIcon,
   Schedule as ScheduleIcon,

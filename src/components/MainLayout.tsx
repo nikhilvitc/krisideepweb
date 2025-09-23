@@ -32,6 +32,11 @@ import {
   AccountCircle as AccountIcon,
   Logout as LogoutIcon,
   Settings as SettingsIcon,
+  Sensors as SensorsIcon,
+  Analytics as AnalyticsIcon,
+  AccountBalance as AccountBalanceIcon,
+  AttachMoney as AttachMoneyIcon,
+  Forum as ForumIcon,
 } from '@mui/icons-material';
 import { useTranslation } from 'react-i18next';
 import { authService } from '../services/AuthService';
@@ -46,6 +51,7 @@ const MainLayout: React.FC = () => {
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [currentUser, setCurrentUser] = useState(authService.getCurrentUser());
 
@@ -57,6 +63,11 @@ const MainLayout: React.FC = () => {
     { path: '/home', label: t('home'), icon: <HomeIcon /> },
     { path: '/crop-advice', label: t('get_crop_advice'), icon: <AgricultureIcon /> },
     { path: '/disease-detection', label: t('crop_disease_detection'), icon: <CameraIcon /> },
+    { path: '/iot-dashboard', label: t('iot_dashboard'), icon: <SensorsIcon /> },
+    { path: '/analytics', label: t('analytics_dashboard'), icon: <AnalyticsIcon /> },
+    { path: '/government-schemes', label: t('government_schemes'), icon: <AccountBalanceIcon /> },
+    { path: '/financial-advisory', label: t('financial_advisory'), icon: <AttachMoneyIcon /> },
+    { path: '/farmer-community', label: t('farmer_community'), icon: <ForumIcon /> },
     { path: '/knowledge', label: t('knowledge_faqs'), icon: <BookIcon /> },
     { path: '/contact', label: t('contact_support'), icon: <ContactIcon /> },
   ];
@@ -70,6 +81,10 @@ const MainLayout: React.FC = () => {
 
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
+  };
+
+  const handleSidebarToggle = () => {
+    setSidebarOpen(!sidebarOpen);
   };
 
   const handleProfileMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
@@ -96,6 +111,7 @@ const MainLayout: React.FC = () => {
     if (isMobile) {
       setMobileOpen(false);
     }
+    setSidebarOpen(false);
   };
 
   // Check authentication
@@ -105,7 +121,7 @@ const MainLayout: React.FC = () => {
     }
   }, [navigate]);
 
-  const drawer = (
+  const mobileDrawer = (
     <Box sx={{ width: 250 }}>
       <Box sx={{ p: 2, textAlign: 'center', borderBottom: 1, borderColor: 'divider' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 1 }}>
@@ -115,11 +131,11 @@ const MainLayout: React.FC = () => {
             alt="Krisi Deep Logo"
           />
           <Typography variant="h6" color="primary" fontWeight="bold">
-            कृषि दीप
+            {t('app_name')}
           </Typography>
         </Box>
         <Typography variant="body2" color="text.secondary">
-          Agriculture Platform
+          Smart Agriculture Platform
         </Typography>
       </Box>
       <List>
@@ -147,6 +163,62 @@ const MainLayout: React.FC = () => {
     </Box>
   );
 
+  const sidebarDrawer = (
+    <Box sx={{ width: 280 }}>
+      <Box sx={{ p: 3, textAlign: 'center', borderBottom: 1, borderColor: 'divider' }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 2 }}>
+          <Avatar
+            src={logoUrl}
+            sx={{ width: 50, height: 50, mr: 2 }}
+            alt="Krisi Deep Logo"
+          />
+          <Typography variant="h5" color="primary" fontWeight="bold">
+            {t('app_name')}
+          </Typography>
+        </Box>
+        <Typography variant="body2" color="text.secondary">
+          Smart Agriculture Platform
+        </Typography>
+      </Box>
+      <List sx={{ p: 1 }}>
+        {navigationItems.map((item, index) => (
+          <ListItem key={index} disablePadding sx={{ mb: 1 }}>
+            <ListItemButton
+              onClick={() => handleNavigation(item.path)}
+              selected={location.pathname === item.path}
+              sx={{
+                borderRadius: 2,
+                '&.Mui-selected': {
+                  backgroundColor: 'primary.main',
+                  color: 'white',
+                  '& .MuiListItemIcon-root': {
+                    color: 'white',
+                  },
+                  '&:hover': {
+                    backgroundColor: 'primary.dark',
+                  },
+                },
+                '&:hover': {
+                  backgroundColor: 'primary.light',
+                  color: 'primary.contrastText',
+                  '& .MuiListItemIcon-root': {
+                    color: 'primary.contrastText',
+                  },
+                },
+              }}
+            >
+              <ListItemIcon sx={{ minWidth: 40 }}>{item.icon}</ListItemIcon>
+              <ListItemText 
+                primary={item.label}
+                primaryTypographyProps={{ fontWeight: 500 }}
+              />
+            </ListItemButton>
+          </ListItem>
+        ))}
+      </List>
+    </Box>
+  );
+
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       {/* App Bar */}
@@ -164,31 +236,59 @@ const MainLayout: React.FC = () => {
             </IconButton>
           )}
           
-          <Box sx={{ display: 'flex', alignItems: 'center', flexGrow: 1 }}>
+          {/* Hamburger Menu Button */}
+          <IconButton
+            color="inherit"
+            aria-label="open drawer"
+            edge="start"
+            onClick={handleSidebarToggle}
+            sx={{ mr: 2 }}
+          >
+            <MenuIcon />
+          </IconButton>
+
+          {/* Centered Logo and App Name - Bigger and Scrollable */}
+          <Box 
+            sx={{ 
+              display: 'flex', 
+              alignItems: 'center',
+              position: 'absolute',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              cursor: 'pointer',
+              '&:hover': {
+                transform: 'translateX(-50%) scale(1.05)',
+                transition: 'transform 0.2s ease',
+              },
+            }}
+          >
             <Avatar
               src={logoUrl}
-              sx={{ width: 32, height: 32, mr: 1 }}
+              sx={{ width: 40, height: 40, mr: 1.5 }}
               alt="Krisi Deep Logo"
             />
-            <Typography variant="h6" component="div" fontWeight="bold">
-              कृषि दीप
+            <Typography variant="h5" component="div" fontWeight="bold">
+              {t('app_name')}
             </Typography>
           </Box>
           
-          <IconButton color="inherit" onClick={toggleTheme} sx={{ mr: 1 }}>
-            {mode === 'dark' ? <ThemeIcon /> : <ThemeIcon />}
-          </IconButton>
+          {/* Right side icons */}
+          <Box sx={{ display: 'flex', alignItems: 'center', ml: 'auto' }}>
+            <IconButton color="inherit" onClick={toggleTheme} sx={{ mr: 1 }}>
+              {mode === 'dark' ? <ThemeIcon /> : <ThemeIcon />}
+            </IconButton>
           
-          <IconButton
-            color="inherit"
-            onClick={handleProfileMenuOpen}
-            aria-controls={Boolean(anchorEl) ? 'profile-menu' : undefined}
-            aria-haspopup="true"
-          >
-            <Avatar sx={{ width: 32, height: 32, bgcolor: 'secondary.main' }}>
-              {currentUser?.displayName?.charAt(0) || 'U'}
-            </Avatar>
-          </IconButton>
+            <IconButton
+              color="inherit"
+              onClick={handleProfileMenuOpen}
+              aria-controls={Boolean(anchorEl) ? 'profile-menu' : undefined}
+              aria-haspopup="true"
+            >
+              <Avatar sx={{ width: 32, height: 32, bgcolor: 'secondary.main' }}>
+                {currentUser?.displayName?.charAt(0) || 'U'}
+              </Avatar>
+            </IconButton>
+          </Box>
         </Toolbar>
       </AppBar>
 
@@ -247,19 +347,26 @@ const MainLayout: React.FC = () => {
           '& .MuiDrawer-paper': { boxSizing: 'border-box', width: 250 },
         }}
       >
-        {drawer}
+        {mobileDrawer}
       </Drawer>
 
-      {/* Desktop Sidebar */}
+      {/* Desktop Sidebar Drawer */}
       <Drawer
-        variant="permanent"
+        variant="temporary"
+        open={sidebarOpen}
+        onClose={handleSidebarToggle}
         sx={{
           display: { xs: 'none', md: 'block' },
-          '& .MuiDrawer-paper': { boxSizing: 'border-box', width: 250 },
+          '& .MuiDrawer-paper': {
+            boxSizing: 'border-box',
+            width: 280,
+            backgroundColor: 'background.paper',
+            borderRight: '1px solid',
+            borderColor: 'divider',
+          },
         }}
-        open
       >
-        {drawer}
+        {sidebarDrawer}
       </Drawer>
 
       {/* Main Content */}
@@ -268,8 +375,6 @@ const MainLayout: React.FC = () => {
         sx={{
           flexGrow: 1,
           p: 3,
-          width: { md: `calc(100% - 250px)` },
-          ml: { md: '250px' },
           mt: '64px', // App bar height
           pb: { xs: 7, md: 3 }, // Bottom navigation height on mobile
         }}

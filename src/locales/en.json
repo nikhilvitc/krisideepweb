@@ -182,5 +182,19 @@
       "office_hours": "Office Hours",
       "monday_friday": "Monday - Friday",
       "saturday": "Saturday",
-      "sunday_closed": "Sunday: Closed"
+      "sunday_closed": "Sunday: Closed",
+  "home_description": "Empowering farmers with AI-driven insights, IoT monitoring, and expert guidance for sustainable agriculture",
+  "our_features": "Our Features",
+  "our_impact": "Our Impact",
+  "ready_to_start": "Ready to Start Your Smart Farming Journey?",
+  "get_started_description": "Join thousands of farmers who are already using our platform to increase their yield and reduce costs",
+  "get_started_now": "Get Started Now",
+  "crop_advice_description": "Get personalized crop recommendations based on soil conditions, weather, and market trends",
+  "disease_detection_description": "Identify crop diseases early using AI-powered image analysis and get treatment recommendations",
+  "iot_dashboard_description": "Monitor your farm in real-time with IoT sensors for soil, weather, and crop health",
+  "analytics_dashboard_description": "Track farm performance with detailed analytics and insights for better decision making",
+  "government_schemes_description": "Discover and apply for government schemes, subsidies, and financial assistance programs",
+  "financial_advisory_description": "Get expert financial advice for loans, investments, and financial planning for your farm",
+  "farmer_community_description": "Connect with fellow farmers, share experiences, and learn from agricultural experts",
+  "knowledge_faqs_description": "Access comprehensive farming guidelines, best practices, and expert advice"
 }

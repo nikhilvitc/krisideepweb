@@ -9,7 +9,6 @@ import {
   Grid,
   Card,
   CardContent,
-  CardActions,
   Chip,
   CircularProgress,
   Alert,
@@ -21,9 +20,6 @@ import {
 } from '@mui/material';
 import {
   Agriculture as AgricultureIcon,
-  LocationOn as LocationIcon,
-  TrendingUp as TrendingUpIcon,
-  Nature as EcoIcon,
   CheckCircle as CheckCircleIcon,
 } from '@mui/icons-material';
 import { useTranslation } from 'react-i18next';
